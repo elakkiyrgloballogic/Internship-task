@@ -1,0 +1,39 @@
+2026-03-02 13:37:24 | WARNING |  * Debugger is active!
+2026-03-02 13:37:24 | INFO |  * Debugger PIN: 499-346-618
+2026-03-02 13:37:24 | WARNING |  * Debugger is active!
+2026-03-02 13:37:24 | INFO |  * Debugger PIN: 499-346-618
+2026-03-02 13:37:25 | INFO |  * Detected change in 'C:\\work\\task calc\\app.py', reloading
+2026-03-02 13:37:26 | WARNING |  * Debugger is active!
+2026-03-02 13:37:26 | INFO |  * Debugger PIN: 499-346-618
+2026-03-02 13:37:26 | INFO |  * Detected change in 'C:\\work\\task calc\\app.py', reloading
+2026-03-02 13:37:26 | WARNING |  * Debugger is active!
+2026-03-02 13:37:26 | INFO |  * Debugger PIN: 499-346-618
+2026-03-02 13:38:24 | INFO | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5001
+2026-03-02 13:38:24 | INFO | [33mPress CTRL+C to quit[0m
+2026-03-02 13:38:24 | INFO |  * Restarting with stat
+2026-03-02 13:38:24 | WARNING |  * Debugger is active!
+2026-03-02 13:38:24 | INFO |  * Debugger PIN: 499-346-618
+2026-03-02 13:40:22 | INFO | 127.0.0.1 - - [02/Mar/2026 13:40:22] "[31m[1mPOST /calculate HTTP/1.1[0m" 400 -
+2026-03-02 13:40:33 | INFO | 127.0.0.1 - - [02/Mar/2026 13:40:33] "[31m[1mPOST /calculate HTTP/1.1[0m" 400 -
+2026-03-02 13:40:42 | ERROR | Expression: 1/0 | Error: Division by zero
+2026-03-02 13:40:42 | INFO | 127.0.0.1 - - [02/Mar/2026 13:40:42] "POST /calculate HTTP/1.1" 200 -
+2026-03-02 13:40:56 | INFO |  * Detected change in 'C:\\work\\task calc\\app.py', reloading
+2026-03-02 13:40:56 | INFO |  * Restarting with stat
+2026-03-02 13:40:58 | INFO |  * Restarting with stat
+2026-03-02 13:41:06 | INFO |  * Restarting with stat
+2026-03-02 13:41:46 | INFO |  * Restarting with stat
+2026-03-02 13:41:54 | ERROR | Expression: . | Error: Invalid syntax
+2026-03-02 13:42:37 | ERROR | Expression: 9** | Error: Invalid syntax
+2026-03-02 13:48:10 | ERROR | Expression: 94085986/650970*. | Error: Invalid syntax
+2026-03-03 12:00:59 | ERROR | Expression: 99/0 | Error: Division by zero
+2026-03-03 12:01:10 | ERROR | Expression: /// | Error: Invalid syntax
+2026-03-05 12:13:39 | INFO |  * Restarting with stat
+2026-03-05 12:16:58 | INFO |  * Restarting with stat
+2026-03-05 12:49:09 | ERROR | Expression: . | Error: Invalid syntax
+2026-03-05 12:49:36 | ERROR | Expression: 9/0 | Error: Division by zero
+2026-03-05 15:22:49 | ERROR | Expression: 7++ | Error: Invalid syntax
+2026-03-05 15:42:55 | ERROR | Expression: . | Error: Invalid syntax
+2026-03-05 16:45:19 | INFO |  * Restarting with stat
+2026-03-05 16:45:38 | ERROR | Expression: . | Error: Invalid syntax
+2026-03-05 16:52:12 | ERROR | Expression: a+b | ValueError: Unsupported expression

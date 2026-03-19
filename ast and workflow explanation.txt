@@ -1,0 +1,36 @@
+ast.Expression           ← wrapper node (always the root)
+  └── ast.BinOp          ← 2 + (3*4)
+        ├── left: ast.Constant(2)
+        ├── op: ast.Add
+        └── right: ast.BinOp    ← 3 * 4
+                    ├── left: ast.Constant(3)
+                    ├── op: ast.Mult
+                    └── right: ast.Constant(4)
+
+
+
+
+
+
+
+
+
+
+
+Browser: User types "10/3", presses = o
+   ↓
+JavaScript: POST /calculate  {"expression": "10/3"} 
+   ↓
+Flask: calculate() → safe_eval("10/3") → 3.3333...
+   ↓
+Flask: returns {"result": "3.3333333333333335"} 
+   ↓
+JavaScript: display shows "10/3 = 3.3333333333333335" 
+   ↓
+Flask: history_list now has [{"expression":"10/3", "result":"3.333..."}]
+
+
+
+
+
+...

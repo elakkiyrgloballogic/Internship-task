@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Calculator</title>
+    <style>
+        .calculator {
+            width: 230px;
+            margin: 100px auto ;
+            padding: 20px;
+            border:2px solid black;
+
+        }
+
+        .top-row {
+            width: 90%;
+            margin: 0 auto 10px auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .menu-button {
+            width: 45px;
+            height: 45px;
+            border: 2px solid black;
+            background: white;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            margin: -8px;
+        }
+
+        #display {
+            flex: 1;
+            height: 40px;
+            text-align: center;
+            border:2px solid black;
+            font-weight: bold;
+        }
+
+        .history-panel {
+            width: 90%;
+            max-height: 200px;
+            overflow-y: auto;
+            margin: 0 auto 10px auto;
+            border: 2px solid black;
+            padding: 6px;
+            font-size: 14px;
+            display: none;
+            background: white;
+        }
+
+        .history-panel.show {
+            display: block;
+        }
+
+        .history-item {
+            margin-bottom: 3px;
+            word-break: break-all;
+        }
+
+        button {
+            width: 45px;
+            height: 45px;
+            margin: 2px;
+            border: 2px solid black;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+
+    <div class="top-row">
+        <button class="menu-button" onclick="toggleHistoryMenu()">☰</button>
+        <input type="text" id="display" readonly>
+    </div>
+
+    <div class="history-panel" id="historyPanel">
+        <div id="historyList"></div>
+    </div>
+
+    <div>
+        <button onclick="clearDisplay()">AC</button>
+        <button onclick="backspace()">×</button>
+        <button onclick="percentage()">%</button>
+        <button onclick="press('/')">/</button>
+    </div>
+    <div>
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button onclick="press('*')">*</button>
+    </div>
+
+    <div>
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button onclick="press('-')">-</button>
+    </div>
+
+    <div>
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button onclick="press('+')">+</button>
+    </div>
+
+    <div>
+        <button onclick="power()">^</button>
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button onclick="calculate()">=</button>
+    </div>
+
+</div>
+
+<script>
+function press(value) {
+    const display = document.getElementById("display");
+    if (display.value.includes(' = ')) {
+        display.value = value;
+        return;
+    }
+    display.value += value;
+}
+
+function renderHistory(historyItems) {
+    const historyList = document.getElementById("historyList");
+    historyList.innerHTML = "";
+
+    if (historyItems.length === 0) {
+        historyList.innerHTML = "<div class='history-item'>No calculations yet</div>";
+        return;
+    }
+
+    historyItems.forEach(function (item) {
+        const row = document.createElement("div");
+        row.className = "history-item";
+        row.textContent = item.expression + " = " + item.result;
+        historyList.appendChild(row);
+    });
+}
+
+function loadHistory() {
+    fetch("/history")
+        .then(response => response.json())
+        .then(data => {
+            const items = data.history || [];
+            renderHistory(items);
+        });
+}
+
+function toggleHistoryMenu() {
+    const historyPanel = document.getElementById("historyPanel");
+    const isVisible = historyPanel.classList.toggle("show");
+
+    if (isVisible) {
+        loadHistory();
+    }
+}
+
+function clearDisplay() {
+    document.getElementById("display").value = "";
+}
+function backspace() {
+    let display = document.getElementById("display");
+    display.value = display.value.slice(0, -1);
+}
+function percentage() {
+    let display = document.getElementById("display");
+    display.value = "(" + display.value + "/100)";
+}
+function power() {
+    let display = document.getElementById("display");
+    display.value += "**";   
+}
+function calculate() {
+    let displayEl = document.getElementById("display");
+    let expression = displayEl.value;
+
+    if (!expression.trim()) return;
+
+    if (expression.includes(' = ')) {
+        expression = expression.split(' = ')[0].trim();
+    }
+
+    fetch("/calculate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ expression: expression })
+    })
+    .then(response => response.json())
+    .then(data => {
+        const result = data.result;
+        displayEl.value = expression + " = " + result;
+
+        const historyPanel = document.getElementById("historyPanel");
+        if (historyPanel.classList.contains("show")) {
+            loadHistory();
+        }
+    });
+}
+
+document.addEventListener("keydown", function (event) {
+    const key = event.key;
+    const allowedKeys = "0123456789+-*/().";
+
+    if (allowedKeys.includes(key)) {
+        press(key);
+        return;
+    }
+
+    if (key === "Enter" || key === "=") {
+        event.preventDefault();
+        calculate();
+        return;
+    }
+
+    if (key === "Backspace") {
+        event.preventDefault();
+        backspace();
+        return;
+    }
+
+    if (key === "Escape") {
+        clearDisplay();
+        return;
+    }
+
+    if (key === "%") {
+        percentage();
+        return;
+    }
+
+    if (key === "^") {
+        power();
+        return;
+    }
+});
+</script>
+</body>
+</html>
